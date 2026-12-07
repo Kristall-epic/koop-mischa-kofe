@@ -249,7 +249,7 @@ function update_variables(m)
 	end
 	
   CONTROL_STICK_MAG = (m.controller.stickMag)/64
-  CONTROL_TURN_DIFF = m.marioObj.header.gfx.angle.y - m.intendedYaw
+  CONTROL_TURN_DIFF = angle_diff(m.marioObj.header.gfx.angle.y, m.intendedYaw)
   
 	--djui_chat_message_create(tostring(TORNADO_OBJ_SPIN_DIR))
 	

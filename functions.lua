@@ -246,3 +246,34 @@ function geo_update_kofe_rot(n)
 	obj_set_gfx_angle(o, o.oFaceAnglePitch, o.oFaceAngleYaw, o.oFaceAngleRoll)
 	
 end
+
+
+
+--[[
+ok so i think this is how cs tutorials work
+
+each character has a movesetTutorial table
+
+each index is a table with name, desc, requirement and completion boolean
+--]]
+
+--returns the moveset tutorial of a character if it exists
+function character_get_moveset_tutorial(charID)
+  local entireFuckingCSTable = charSelect.character_get_full_table()
+	
+	local critterTable = entireFuckingCSTable[charID]
+	
+	if not critterTable or not critterTable.movesetTutorial then return end
+	
+	return critterTable.movesetTutorial
+
+end
+
+--returns the current index
+function moveset_table_get_cur_tutorial(movesetTutorial)
+  for i = 1, i < #movesetTutorial do
+	  if not movesetTutorial[i].completed then
+		  return i
+		end
+	end
+end

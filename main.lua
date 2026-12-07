@@ -1,10 +1,12 @@
 -- name: [CS] \\#f73c2c\\Mischa Kofe
 -- description: KOFE BREAK!!!! Straight from 1998, Mischa Kofe is a character from the N64 Arcade-Platformer game "Kofe Break 64" which is about brewing as much coffee as possible under a time limit. His moveset is built from the ground up, giving him a more unique experience
 
+require("kofeman/brain")
+
 function on_char_select_load()
   
 CT_MISCHA = charSelect.character_add(
-        "Mischa Kofe",
+        "Mischa",
         {'KOFE BREAK!!!!'},
         "Kristall",
         "aa0000", 
@@ -116,6 +118,27 @@ charSelect.character_add_animations(E_MODEL_MISCHA, anims_mischa)
 		
     moveset_mischa()
     
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Rinut'sya", "Press A in the air to lunge forward! You'll cover more distance the faster you're falling.", ACT_MISCHA_LUNGE)
+	
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Shlepok", "Press B in the ground or air to SLAP", function() m = gMarioStates[0] return (m.action == ACT_MISCHA_SLAP or m.action == ACT_MISCHA_SLAP_AIR) end)
+	
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Stena Shlepok", "Approach a wall while slapping to thrust yourself upwards! You can climb opposite facing walls with it.", function() m = gMarioStates[0] return (m.action == ACT_MISCHA_SLAP_AIR and m.wall ~= nil) end)
+	
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Tornado", "Press Z on the ground to start a tornado, you'll have to SPIN your JOYSTICK in CIRCLES to keep the tornado going!", function() m = gMarioStates[0] return (m.action == ACT_MISCHA_TORNADO and m.actionTimer > 90) end)
+	
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Whirlpooling", "You can grab up to 5 small enemies and grabbles\nwith your tornado! You can stop by\npressing A then air Slapping", function() m = gMarioStates[0] return (#tornadoGrabs[network_global_index_from_local(0)].o > 0) end)
+
+  charSelect.character_add_moveset_tutorial(CT_MISCHA, "Slap Pound", "Press B while holding Z on the air to start falling with force!", ACT_MISCHA_GROUND_SLAP_AIR)
+	
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Slap Pound Bounce", "Great! Now try holding A as you land a slap pound!", function() m = gMarioStates[0] return (m.action == ACT_MISCHA_TORNADO_AIR and m.prevAction == ACT_MISCHA_GROUND_SLAP_LAND) end)
+
+  charSelect.character_add_moveset_tutorial(CT_MISCHA, "Ledge Climbing", "Hold Z in the air near a ledge\nto begin climbing! Continue \nholding Z while on the ledge! You can move your\njoystick around to move!", function() m = gMarioStates[0] return m.action == ACT_MISCHA_LEDGE and m.actionTimer > 70 end)
+	
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Charged Wall slap", "Ok, time for the COOL strats\n\nWhile on a tornado, spin in circles to build up speed, then\n start moving towards a wall, then Jump [A] and\n Slap [B] right before you meet the wall.\nIf done correctly you should gain WAYY more height.", function() m = gMarioStates[0] return (m.action == ACT_MISCHA_SLAP_AIR and m.prevAction == ACT_MISCHA_TORNADO_AIR and m.wall and m.vel.y > 50) end)
+
+  charSelect.character_add_moveset_tutorial(CT_MISCHA, "Slap Pound Wall Boost", "Ok now, try starting a slap pound\nand move so you're touching a wall, then hold [A] as you land.\nYou should gain a bunch of horizontal velocity.", function() m = gMarioStates[0] return m.wall ~= nil and m.action == ACT_MISCHA_TORNADO_AIR and m.prevAction == ACT_MISCHA_GROUND_SLAP_LAND end)
+	
+	charSelect.character_add_moveset_tutorial(CT_MISCHA, "Kazotsky Kick", "Mischa's russian, so he's required by archetype law\nto know how to do the silly dance.\nHold both [B] and [Z] on the ground to dance!", ACT_MISCHA_KICK)
 end
 
 hook_event(HOOK_ON_MODS_LOADED, on_char_select_load)

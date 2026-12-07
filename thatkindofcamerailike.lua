@@ -42,6 +42,8 @@ function updateCam()
     camera_unfreeze()
     camera_config_enable_free_cam(IS_FREECAM)
     return end
+		
+		GRABBED_OBJ = tornadoGrabs[network_global_index_from_local(0)]
   
   if (MISCHA_DIALOG == true or gMarioStates[0].action == ACT_FIRST_PERSON) then return end
   
@@ -61,7 +63,7 @@ function updateCam()
   
 
   if ((m.action == ACT_MISCHA_SWIM and m.actionArg == MISCHA_SWIM_STATE_SURFACE) or m.action ~= ACT_MISCHA_SWIM) and m.action ~= ACT_MISCHA_KART then
-    
+    l.roll = 0
     cam.intendedFocus = 
     {x = m.pos.x + m.vel.x*1.25, 
     y = m.pos.y + 150 + m.vel.y*1.25, 
@@ -130,6 +132,23 @@ function updateCam()
     z = m.pos.z + (coss(m.faceAngle.y)*-cam.outward)*coss(m.faceAngle.x)
   }
   cam.yaw = m.faceAngle.y +0x8000
+	
+	local manualPitch = math.atan2(
+    cam.pos.y - cam.focus.y,
+      (cam.focus.x - cam.pos.x)*sins(m.faceAngle.y) +
+      (cam.focus.z - cam.pos.z)*coss(m.faceAngle.y)
+  ) * 0x8000 / math.pi
+	
+	if math.abs(manualPitch) >= 0x4000 then
+		l.roll = 0x8000
+		l.oldRoll = 0x8000
+	else
+		l.roll = 0
+		l.oldRoll = 0
+	end
+	
+	l.roll = l.roll + m.faceAngle.z
+	
   end
   
   if cont.buttonDown & U_CBUTTONS ~= 0 then
@@ -173,6 +192,7 @@ function updateCam()
     sins(m.faceAngle.x)*-cam.outward,
     (coss(m.faceAngle.y)*-cam.outward)*coss(m.faceAngle.x)
     )
+		
   end
     
     if camColl.hitPos then
