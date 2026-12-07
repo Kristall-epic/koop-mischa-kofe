@@ -14,7 +14,7 @@ function act_mischa_walk(m)
 	  audio_stream_set_frequency(SOUND_MISCHA_STEP, 1.2 + math.random(-4, 4)/10)
 	  audio_stream_play(SOUND_MISCHA_STEP, true, .4)
 		--spawn_non_sync_object(id_bhvSmoke, E_MODEL_YELLOW_SPHERE, m.pos.x + math.random(-50, 50), m.pos.y + 50, m.pos.z + math.random(-50, 50), nil)
-	  m.particleFlags = m.particleFlags | PARTICLE_MIST_CIRCLE
+	  spawn_mist_particles_variable(8, 0, 10)
 	end
 	
 	

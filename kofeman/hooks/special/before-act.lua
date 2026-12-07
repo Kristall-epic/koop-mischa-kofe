@@ -48,6 +48,13 @@ function mischa_before_act(m, nextAct)
 		network_send_object(o, true)
       end)
   end
+	
+	if (nextAct == ACT_GRAB_POLE_SLOW or nextAct == ACT_GRAB_POLE_FAST) then
+	  if m.playerIndex == 0 then
+		  m.vel.y = MOVING_VEL/2
+		end
+	  return ACT_MISCHA_POLEGRAB
+	end
   
   if ((nextAct & ACT_GROUP_MASK) == ACT_GROUP_SUBMERGED) then
 	--[[

@@ -35,7 +35,7 @@ require("act/cutscene/bonk")
 --idk you don't fit anywhere else
 require("act/special/swim")
 require("act/special/kart")
-
+require("act/special/polegrab")
 
 --make the hook functions exist
 require("hooks/every-frame/heartbeat")
